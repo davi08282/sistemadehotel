@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="500.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.DashboardController">
+
+    <stylesheets>
+        <URL value="@/style.css" />
+    </stylesheets>
+
+    <children>
+        <Label layoutX="275.0" layoutY="40.0" prefWidth="200.0" alignment="CENTER" styleClass="title-label" text="Hotel Dashboard">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Label>
+
+        <Button fx:id="btnManageGuests" layoutX="50.0" layoutY="110.0" mnemonicParsing="false" onAction="#goToGuests" prefHeight="45.0" prefWidth="180.0" style="-fx-background-color: #4A148C; -fx-background-radius: 6px; -fx-cursor: hand; -fx-font-weight: bold; -fx-text-fill: white;" text="Manage Guests" />
+        <Button fx:id="btnManageRooms" layoutX="285.0" layoutY="110.0" mnemonicParsing="false" onAction="#goToRooms" prefHeight="45.0" prefWidth="180.0" style="-fx-background-color: #4A148C; -fx-background-radius: 6px; -fx-cursor: hand; -fx-font-weight: bold; -fx-text-fill: white;" text="Manage Rooms" />
+        <Button fx:id="btnManageReservations" layoutX="520.0" layoutY="110.0" mnemonicParsing="false" onAction="#goToReservations" prefHeight="45.0" prefWidth="180.0" style="-fx-background-color: #4A148C; -fx-background-radius: 6px; -fx-cursor: hand; -fx-font-weight: bold; -fx-text-fill: white;" text="Manage Reservations" />
+
+        <Pane layoutX="40.0" layoutY="210.0" prefHeight="220.0" prefWidth="320.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E0E0E0; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);">
+            <children>
+                <Label layoutX="90.0" layoutY="25.0" text="Room Occupancy" textFill="#4A148C" style="-fx-font-weight: bold;">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+
+                <Label fx:id="lblAvailableRooms" layoutX="40.0" layoutY="90.0" text="Available Rooms: 0" style="-fx-font-weight: bold; -fx-text-fill: #2E7D32;">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+
+                <Label fx:id="lblOccupiedRooms" layoutX="40.0" layoutY="140.0" text="Occupied Rooms: 0" style="-fx-font-weight: bold; -fx-text-fill: #C62828;">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+            </children>
+        </Pane>
+
+        <PieChart fx:id="pieChartOccupancy" layoutX="390.0" layoutY="190.0" prefHeight="260.0" prefWidth="320.0" style="-fx-font-weight: bold;" />
+    </children>
+</AnchorPane>

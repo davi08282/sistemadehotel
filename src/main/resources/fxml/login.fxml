@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.LoginController">
+
+    <stylesheets>
+        <URL value="@/style.css" />
+    </stylesheets>
+
+    <children>
+        <Label layoutX="178.0" layoutY="65.0" styleClass="title-label" text="Hotel System Login">
+            <font>
+                <Font name="System Bold" size="28.0" />
+            </font>
+        </Label>
+
+        <Label layoutX="150.0" layoutY="150.0" text="User:" style="-fx-font-weight: bold; -fx-text-fill: #555555;" />
+        <TextField fx:id="txtUser" layoutX="220.0" layoutY="145.0" prefHeight="35.0" prefWidth="200.0" promptText="Enter your username" />
+
+        <Label layoutX="150.0" layoutY="200.0" text="Password:" style="-fx-font-weight: bold; -fx-text-fill: #555555;" />
+        <PasswordField fx:id="txtPassword" layoutX="220.0" layoutY="195.0" prefHeight="35.0" prefWidth="200.0" promptText="Enter your password" />
+
+        <Button fx:id="btnLogin" layoutX="250.0" layoutY="260.0" mnemonicParsing="false" onAction="#handleLogin" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #4A148C; -fx-background-radius: 6px; -fx-cursor: hand; -fx-font-weight: bold; -fx-text-fill: white;" text="Login" />
+
+        <Label fx:id="lblError" alignment="CENTER" layoutX="150.0" layoutY="310.0" prefWidth="300.0" style="-fx-font-weight: bold; -fx-font-size: 13px;" textFill="RED" />
+    </children>
+</AnchorPane>
