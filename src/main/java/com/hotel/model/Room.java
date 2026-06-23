@@ -7,11 +7,9 @@ public class Room {
     private double dailyRate;
     private String status; // Available / Occupied
 
-    // Construtor vazio
     public Room() {
     }
 
-    // Construtor completo (para ler do banco)
     public Room(int id, int number, String type, double dailyRate, String status) {
         this.id = id;
         this.number = number;
@@ -20,7 +18,6 @@ public class Room {
         this.status = status;
     }
 
-    // Construtor sem ID (para cadastrar um novo quarto)
     public Room(int number, String type, double dailyRate, String status) {
         this.number = number;
         this.type = type;
@@ -28,7 +25,6 @@ public class Room {
         this.status = status;
     }
 
-    // Getters e Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 

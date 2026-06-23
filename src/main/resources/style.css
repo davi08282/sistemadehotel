@@ -1,92 +1,35 @@
-/* Configuração Geral da Tela */
+/* Fundo global */
 .root {
-    -fx-background-color: #FAFAFA; /* Fundo branco acinzentado ultra limpo */
-    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    -fx-background-color: #F8FAFC;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* Barra Lateral (Azul Marinho dos seus Hóspedes) */
+.sidebar {
+    -fx-background-color: #1E293B;
 }
 
 /* Títulos */
-.label {
-    -fx-text-fill: #333333;
-}
 .title-label {
-    -fx-text-fill: #4A148C; /* Roxo elegante */
+    -fx-text-fill: #0EA5E9; /* Azul dos seus títulos */
+    -fx-font-size: 22px;
     -fx-font-weight: bold;
 }
 
-/* Campos de Texto e Inputs (Corrigido para não vazar) */
-.text-field, .date-picker, .combo-box {
-    -fx-pref-height: 32px; /* Força uma altura fixa e segura para todos */
-    -fx-max-height: 32px;
-    -fx-background-radius: 6px;
-    -fx-border-radius: 6px;
-    -fx-border-color: #E0E0E0;
+/* Inputs (Campos de formulário) */
+.text-field, .combo-box, .date-picker {
     -fx-background-color: #FFFFFF;
-    -fx-padding: 4px 8px; /* Reduzido o padding vertical para não estufar */
-    -fx-font-size: 13px;
-    -fx-transition: 0.2s;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 4px;
+    -fx-padding: 8px;
 }
 
-.text-field:focused, .date-picker:focused, .combo-box:focused {
-    -fx-border-color: #7B1FA2; /* Borda roxa ao focar */
-    -fx-border-width: 1.5px;
-}
+/* Botões (Estilo da tela de Hóspedes) */
+.btn-checkin { -fx-background-color: #059669; -fx-text-fill: white; -fx-background-radius: 4px; }
+.btn-checkout { -fx-background-color: #DC2626; -fx-text-fill: white; -fx-background-radius: 4px; }
+.btn-secondary { -fx-background-color: #475569; -fx-text-fill: white; -fx-background-radius: 4px; }
 
-/* Garante que o botão interno do DatePicker e ComboBox acompanhe o tamanho */
-.date-picker > .arrow-button, .combo-box > .arrow-button {
-    -fx-padding: 0px 8px;
-}
-
-/* Estilo Base dos Botões */
-.button {
-    -fx-background-radius: 6px;
-    -fx-cursor: hand;
-    -fx-font-weight: bold;
-    -fx-text-fill: white;
-    -fx-padding: 10px 20px;
-    -fx-font-size: 13px;
-}
-
-/* Botão Perform Check-In / Save (Verde Esmeralda) */
-.btn-checkin {
-    -fx-background-color: #2E7D32;
-}
-.btn-checkin:hover {
-    -fx-background-color: #1B5E20;
-}
-
-/* Botão Perform Check-Out / Delete (Azul Safira / Alerta) */
-.btn-checkout {
-    -fx-background-color: #1565C0;
-}
-.btn-checkout:hover {
-    -fx-background-color: #0D47A1;
-}
-
-/* Botão Voltar / Secundários */
-.btn-secondary {
-    -fx-background-color: #757575;
-}
-.btn-secondary:hover {
-    -fx-background-color: #616161;
-}
-
-/* Customização da Tabela (TableView) */
-.table-view {
-    -fx-background-color: transparent;
-    -fx-border-color: #E0E0E0;
-    -fx-border-radius: 6px;
-    -fx-background-radius: 6px;
-}
-.table-view .column-header-background {
-    -fx-background-color: #F5F5F5;
-}
-.table-view .column-header {
-    -fx-background-color: transparent;
-    -fx-font-weight: bold;
-    -fx-text-fill: #616161;
-    -fx-size: 35px;
-}
-.table-view .table-row-cell:selected {
-    -fx-background-color: #E1BEE7; /* Roxo bem clarinho ao selecionar */
-    -fx-text-fill: #4A148C;
-}
+/* Tabela */
+.table-view { -fx-background-color: white; -fx-border-color: #CBD5E1; }
+.column-header { -fx-background-color: #E2E8F0; }

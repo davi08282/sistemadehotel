@@ -29,7 +29,6 @@ public class ReservationController {
     @FXML private DatePicker dpCheckIn;
     @FXML private DatePicker dpCheckOut;
     @FXML private Label lblStatusMessage;
-    @FXML private Button btnPrintReceipt; // Vinculado ao botão do FXML
 
     @FXML private TableView<Reservation> tableReservations;
     @FXML private TableColumn<Reservation, Integer> colId;

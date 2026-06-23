@@ -10,11 +10,9 @@ public class Reservation {
     private LocalDate checkOut;
     private double totalAmount;
 
-    // Construtor vazio
     public Reservation() {
     }
 
-    // Construtor completo (para ler do banco)
     public Reservation(int id, Guest guest, Room room, LocalDate checkIn, LocalDate checkOut, double totalAmount) {
         this.id = id;
         this.guest = guest;
@@ -24,7 +22,6 @@ public class Reservation {
         this.totalAmount = totalAmount;
     }
 
-    // Construtor sem ID e sem totalAmount (para o momento inicial do Check-in)
     public Reservation(Guest guest, Room room, LocalDate checkIn) {
         this.guest = guest;
         this.room = room;
@@ -32,7 +29,6 @@ public class Reservation {
         this.totalAmount = 0.0;
     }
 
-    // Construtor de 5 parâmetros corrigido (usado no Controller)
     public Reservation(Guest guest, Room room, LocalDate checkIn, LocalDate checkOut, double totalAmount) {
         this.guest = guest;
         this.room = room;
@@ -41,7 +37,6 @@ public class Reservation {
         this.totalAmount = totalAmount;
     }
 
-    // Getters e Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 

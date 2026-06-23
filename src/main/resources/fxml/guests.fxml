@@ -1,60 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import java.net.URL?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="500.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.GuestController">
-
+<BorderPane prefHeight="500.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.GuestController">
     <stylesheets>
         <URL value="@/style.css" />
     </stylesheets>
 
-    <children>
-        <Label layoutX="40.0" layoutY="25.0" styleClass="title-label" text="Guest Management">
-            <font>
-                <Font name="System Bold" size="22.0" />
-            </font>
-        </Label>
+    <!-- Barra Lateral (Mesma do Dashboard) -->
+    <left>
+        <VBox prefWidth="200" style="-fx-background-color: #1e293b;" alignment="CENTER" spacing="20">
+            <!-- Caso queira adicionar botões de navegação aqui também -->
+            <Label text="Menu" textFill="#94a3b8" />
+        </VBox>
+    </left>
 
-        <GridPane layoutX="40.0" layoutY="70.0" prefHeight="130.0" prefWidth="320.0">
-            <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="100.0" minWidth="10.0" prefWidth="70.0" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="250.0" minWidth="10.0" prefWidth="250.0" />
-            </columnConstraints>
-            <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            </rowConstraints>
+    <!-- Conteúdo Principal -->
+    <center>
+        <AnchorPane style="-fx-background-color: #F8FAFC; -fx-padding: 20;">
             <children>
-                <Label text="Name:" style="-fx-font-weight: bold; -fx-text-fill: #555555;" />
-                <Label text="CPF:" GridPane.rowIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #555555;" />
-                <Label text="Phone:" GridPane.rowIndex="2" style="-fx-font-weight: bold; -fx-text-fill: #555555;" />
-                <Label text="Email:" GridPane.rowIndex="3" style="-fx-font-weight: bold; -fx-text-fill: #555555;" />
-                <TextField fx:id="txtString" GridPane.columnIndex="1" />
-                <TextField fx:id="txtCpf" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                <TextField fx:id="txtPhone" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                <TextField fx:id="txtEmail" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label layoutX="20.0" layoutY="20.0" styleClass="title-label" text="Cadastro de Hóspedes" />
+
+                <GridPane layoutX="20.0" layoutY="70.0" prefHeight="130.0" prefWidth="350.0">
+                    <columnConstraints>
+                        <ColumnConstraints maxWidth="100.0" minWidth="10.0" prefWidth="70.0" />
+                        <ColumnConstraints maxWidth="250.0" minWidth="10.0" prefWidth="250.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Nome:" />
+                        <Label text="CPF:" GridPane.rowIndex="1" />
+                        <Label text="Fone:" GridPane.rowIndex="2" />
+                        <Label text="Email:" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtString" GridPane.columnIndex="1" />
+                        <TextField fx:id="txtCpf" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtPhone" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtEmail" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    </children>
+                </GridPane>
+
+                <HBox layoutX="20.0" layoutY="220.0" spacing="10">
+                    <Button fx:id="btnSave" styleClass="btn-checkin" text="Salvar" onAction="#handleSave" />
+                    <Button fx:id="btnDelete" styleClass="btn-checkout" text="Excluir" onAction="#handleDelete" />
+                    <Button fx:id="btnBack" styleClass="btn-secondary" text="Voltar" onAction="#handleBack" />
+                </HBox>
+
+                <TextField fx:id="txtSearch" layoutX="350.0" layoutY="220.0" prefWidth="200.0" promptText="🔍 Buscar por nome..." />
+
+                <TableView fx:id="tableGuests" layoutX="20.0" layoutY="270.0" prefHeight="200.0" prefWidth="550.0">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                        <TableColumn fx:id="colName" prefWidth="150.0" text="Nome" />
+                        <TableColumn fx:id="colCpf" prefWidth="100.0" text="CPF" />
+                        <TableColumn fx:id="colPhone" prefWidth="100.0" text="Fone" />
+                        <TableColumn fx:id="colEmail" prefWidth="150.0" text="Email" />
+                    </columns>
+                </TableView>
             </children>
-        </GridPane>
-
-        <Button fx:id="btnSave" layoutX="40.0" layoutY="220.0" mnemonicParsing="false" onAction="#handleSave" prefWidth="90.0" styleClass="btn-checkin" text="Save" />
-        <Button fx:id="btnDelete" layoutX="145.0" layoutY="220.0" mnemonicParsing="false" onAction="#handleDelete" prefWidth="90.0" styleClass="btn-checkout" text="Delete" />
-        <Button fx:id="btnBack" layoutX="250.0" layoutY="220.0" mnemonicParsing="false" onAction="#handleBack" prefWidth="90.0" styleClass="btn-secondary" text="Back" />
-
-        <TextField fx:id="txtSearch" layoutX="410.0" layoutY="220.0" prefWidth="200.0" promptText="🔍 Search guest by name..." />
-
-        <TableView fx:id="tableGuests" layoutX="40.0" layoutY="270.0" prefHeight="200.0" prefWidth="570.0">
-            <columns>
-                <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
-                <TableColumn fx:id="colName" prefWidth="170.0" text="Name" />
-                <TableColumn fx:id="colCpf" prefWidth="110.0" text="CPF" />
-                <TableColumn fx:id="colPhone" prefWidth="110.0" text="Phone" />
-                <TableColumn fx:id="colEmail" prefWidth="130.0" text="Email" />
-            </columns>
-        </TableView>
-    </children>
-</AnchorPane>
+        </AnchorPane>
+    </center>
+</BorderPane>
