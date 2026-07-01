@@ -1,0 +1,87 @@
+/* Fundo global em tom quente/neutro */
+.root {
+    -fx-background-color: #fcfbf7;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* Títulos elegantes */
+.title-label {
+    -fx-text-fill: #5e6b60; /* Verde oliva suave */
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 1);
+}
+
+/* Campos de entrada com bordas finas e arredondadas */
+.text-field, .combo-box, .date-picker {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 20px; /* Borda bem arredondada */
+    -fx-background-radius: 20px;
+    -fx-padding: 8px 15px;
+}
+
+.text-field:focused {
+    -fx-border-color: #84a59d; /* Destaque em verde água */
+}
+
+/* Botões - Forçando a cor específica */
+.button {
+    -fx-background-color: #84a59d;
+    -fx-text-fill: white;
+    -fx-background-radius: 20px;
+    -fx-padding: 8px 20px;
+}
+
+.btn-checkin {
+    -fx-background-color: #7b9e87 !important;
+}
+
+.btn-checkout {
+    -fx-background-color: #e07a5f !important;
+}
+
+.btn-secondary {
+    -fx-background-color: #a4a8a4 !important;
+}
+/* Tabela com visual Clean */
+.table-view {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #e9ecef;
+    -fx-background-radius: 10px 10px 0 0;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #d8e2dc;
+    -fx-text-fill: black;
+}
+
+/* Botão de Check-In (Verde) */
+.btn-checkin {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+/* Botão de Check-Out (Vermelho/Laranja) */
+.btn-checkout {
+    -fx-background-color: #c0392b;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+/* Botão Voltar (Cinza) */
+.btn-secondary {
+    -fx-background-color: #7f8c8d;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+/* Efeito de hover (opcional, deixa mais profissional) */
+.button:hover {
+    -fx-opacity: 0.8;
+}
