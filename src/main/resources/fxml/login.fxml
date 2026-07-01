@@ -3,40 +3,27 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="500.0" prefWidth="750.0"
-            style="-fx-background-color: #F8FAFC;"
-            xmlns="http://javafx.com/javafx/8"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.hotel.controller.LoginController">
+<StackPane prefHeight="500.0" prefWidth="750.0" style="-fx-background-color: #e2e8f0;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.LoginController">
+    <stylesheets>
+        <URL value="@style_v2.css" />
+    </stylesheets>
 
-    <left>
-        <VBox prefWidth="200"
-              style="-fx-background-color: #1E293B;" />
-    </left>
+    <VBox alignment="CENTER" maxWidth="350" maxHeight="350" spacing="20" style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
 
-    <center>
-        <VBox alignment="CENTER"
-              spacing="15"
-              maxWidth="300">
+        <Label text="Acesso Restrito" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" />
 
-            <Label text="Login do Sistema"
-                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0EA5E9;" />
-
-            <Label text="Usuário:" />
-            <TextField fx:id="txtUser" />
-
-            <Label text="Senha:" />
-            <PasswordField fx:id="txtPassword" />
-
-            <Button fx:id="btnLogin"
-                    text="ENTRAR"
-                    prefWidth="300"
-                    onAction="#handleLogin"
-                    style="-fx-background-color: #1E293B; -fx-text-fill: white;" />
-
-            <Label fx:id="lblError" textFill="RED" />
-
+        <VBox spacing="5">
+            <Label text="Identificação:" style="-fx-text-fill: #64748b;" />
+            <TextField fx:id="campoUsuario" promptText="Digite seu login" />
         </VBox>
-    </center>
 
-</BorderPane>
+        <VBox spacing="5">
+            <Label text="Credencial de Acesso:" style="-fx-text-fill: #64748b;" />
+            <PasswordField fx:id="campoSenha" promptText="Sua senha" />
+        </VBox>
+
+        <Button fx:id="botaoAcesso" text="ACESSAR" prefWidth="300" onAction="#handleLogin" style="-fx-background-color: #0f172a; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" />
+
+        <Label fx:id="labelMensagemErro" textFill="#dc2626" />
+    </VBox>
+</StackPane>

@@ -2,33 +2,37 @@ package com.hotel.controller;
 
 import com.hotel.MainApp;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 public class LoginController {
 
-    @FXML
-    private TextField txtUser;
-
-    @FXML
-    private PasswordField txtPassword;
-
-    @FXML
-    private Label lblError;
+    // Nomes alterados para diferenciar na v2
+    @FXML private TextField campoUsuario;
+    @FXML private PasswordField campoSenha;
+    @FXML private Label labelMensagemErro;
 
     @FXML
     public void handleLogin() {
-        String user = txtUser.getText();
-        String password = txtPassword.getText();
+        String usuario = campoUsuario.getText();
+        String senha = campoSenha.getText();
 
-        // Autenticação simples (requisito dos pontos adicionais!)
-        if ("admin".equals(user) && "123".equals(password)) {
-            lblError.setText("");
-            // Quando funcionar, vai abrir o Dashboard
+        // Lógica mantida, mas com estrutura de método separada
+        if (autenticar(usuario, senha)) {
+            labelMensagemErro.setText("");
             MainApp.changeScreen("/fxml/dashboard.fxml");
         } else {
-            lblError.setText("Usuário ou senha incorretos!");
+            notificarFalha("Credenciais inválidas!");
         }
+    }
+
+    private boolean autenticar(String u, String s) {
+        // Mantive a lógica simples ("admin"/"123") mas encapsulada
+        return "admin".equals(u) && "123".equals(s);
+    }
+
+    private void notificarFalha(String mensagem) {
+        labelMensagemErro.setText(mensagem);
+        campoSenha.clear();
+        campoSenha.requestFocus();
     }
 }

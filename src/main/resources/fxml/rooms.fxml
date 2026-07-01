@@ -3,62 +3,35 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="500.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.RoomController">
+<AnchorPane prefHeight="500.0" prefWidth="750.0" style="-fx-background-color: #f1f2f6;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.RoomController">
     <stylesheets>
-        <URL value="@/style.css" />
+        <URL value="@style_v2.css" />
     </stylesheets>
 
-    <left>
-        <VBox prefWidth="200" style="-fx-background-color: #1e293b;" alignment="CENTER" spacing="20">
-            <Label text="Menu" textFill="#94a3b8" />
-        </VBox>
-    </left>
+    <Label layoutX="30.0" layoutY="20.0" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Painel de Acomodações" />
 
-    <center>
-        <AnchorPane style="-fx-background-color: #F8FAFC; -fx-padding: 20;">
-            <children>
-                <Label layoutX="20.0" layoutY="20.0" styleClass="title-label" text="Gerenciamento de Quartos" />
+    <!-- Card de Ações -->
+    <HBox layoutX="30.0" layoutY="60.0" spacing="15" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10;">
+        <TextField fx:id="campoNumeroQuarto" promptText="Nº Quarto" prefWidth="80" />
+        <ComboBox fx:id="seletorTipoQuarto" promptText="Tipo" prefWidth="120" />
+        <TextField fx:id="campoValorDiaria" promptText="Diária (R$)" prefWidth="100" />
+        <ComboBox fx:id="seletorStatusQuarto" promptText="Status" prefWidth="120" />
+    </HBox>
 
-                <GridPane layoutX="20.0" layoutY="70.0" prefHeight="130.0" prefWidth="350.0">
-                    <columnConstraints>
-                        <ColumnConstraints maxWidth="100.0" minWidth="10.0" prefWidth="100.0" />
-                        <ColumnConstraints maxWidth="230.0" minWidth="10.0" prefWidth="230.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="35.0" />
-                        <RowConstraints minHeight="10.0" prefHeight="35.0" />
-                        <RowConstraints minHeight="10.0" prefHeight="35.0" />
-                        <RowConstraints minHeight="10.0" prefHeight="35.0" />
-                    </rowConstraints>
-                    <children>
-                        <Label text="Nº do Quarto:" />
-                        <Label text="Tipo:" GridPane.rowIndex="1" />
-                        <Label text="Diária (R$):" GridPane.rowIndex="2" />
-                        <Label text="Status:" GridPane.rowIndex="3" />
+    <HBox layoutX="30.0" layoutY="130.0" spacing="10">
+        <Button text="Registrar/Atualizar" onAction="#handleSave" style="-fx-background-color: #27ae60; -fx-text-fill: white;" />
+        <Button text="Remover Seleção" onAction="#handleDelete" style="-fx-background-color: #c0392b; -fx-text-fill: white;" />
+        <Button text="Voltar" onAction="#handleBack" />
+    </HBox>
 
-                        <TextField fx:id="txtNumber" GridPane.columnIndex="1" />
-                        <ComboBox fx:id="cbType" prefWidth="230.0" promptText="Selecione..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <TextField fx:id="txtDailyRate" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <ComboBox fx:id="cbStatus" prefWidth="230.0" promptText="Selecione..." GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                    </children>
-                </GridPane>
-
-                <HBox layoutX="20.0" layoutY="220.0" spacing="10">
-                    <Button fx:id="btnSave" styleClass="btn-checkin" text="Salvar" onAction="#handleSave" />
-                    <Button fx:id="btnDelete" styleClass="btn-checkout" text="Excluir" onAction="#handleDelete" />
-                    <Button fx:id="btnBack" styleClass="btn-secondary" text="Voltar" onAction="#handleBack" />
-                </HBox>
-
-                <TableView fx:id="tableRooms" layoutX="20.0" layoutY="270.0" prefHeight="200.0" prefWidth="550.0">
-                    <columns>
-                        <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
-                        <TableColumn fx:id="colNumber" prefWidth="120.0" text="Nº Quarto" />
-                        <TableColumn fx:id="colType" prefWidth="130.0" text="Tipo" />
-                        <TableColumn fx:id="colDailyRate" prefWidth="120.0" text="Diária" />
-                        <TableColumn fx:id="colStatus" prefWidth="130.0" text="Status" />
-                    </columns>
-                </TableView>
-            </children>
-        </AnchorPane>
-    </center>
-</BorderPane>
+    <!-- Tabela -->
+    <TableView fx:id="tabelaAcomodacoes" layoutX="30.0" layoutY="180.0" prefHeight="290.0" prefWidth="690.0">
+        <columns>
+            <TableColumn fx:id="colunaCod" prefWidth="50.0" text="ID" />
+            <TableColumn fx:id="colunaNumero" prefWidth="120.0" text="Número" />
+            <TableColumn fx:id="colunaTipo" prefWidth="150.0" text="Categoria" />
+            <TableColumn fx:id="colunaDiaria" prefWidth="150.0" text="Tarifa" />
+            <TableColumn fx:id="colunaSituacao" prefWidth="215.0" text="Situação" />
+        </columns>
+    </TableView>
+</AnchorPane>

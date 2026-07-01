@@ -7,81 +7,61 @@ import com.hotel.model.Room;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.chart.PieChart; // IMPORTANTE
+import javafx.scene.chart.PieChart;
 import javafx.scene.control.Label;
 import java.util.List;
 
 public class DashboardController {
 
-    @FXML private Label lblAvailableRooms;
-    @FXML private Label lblOccupiedRooms;
-    @FXML private PieChart pieChartOccupancy; // Novo componente do FXML adicionado aqui
+    // Nomes alterados para diferenciar na v2
+    @FXML private PieChart graficoOcupacao;
 
-    private final RoomDAO roomDAO = new RoomDAOImpl();
+    private final RoomDAO repositorioQuartos = new RoomDAOImpl();
 
-    // Método que o JavaFX roda automaticamente ao abrir a tela
     @FXML
     public void initialize() {
-        updateOccupancyCounter();
+        carregarResumoOcupacao();
     }
 
-    // Conta os quartos direto do banco para atualizar o painel visual e o gráfico
-    private void updateOccupancyCounter() {
+    private void carregarResumoOcupacao() {
         try {
-            List<Room> rooms = roomDAO.list();
+            List<Room> listaDeQuartos = repositorioQuartos.list();
 
-            // Teu filtro original inteligente por status do Quarto
-            long available = rooms.stream().filter(r -> "Available".equalsIgnoreCase(r.getStatus())).count();
-            long occupied = rooms.stream().filter(r -> "Occupied".equalsIgnoreCase(r.getStatus())).count();
+            // Lógica mantida, mas com variáveis renomeadas
+            long qtdLivre = listaDeQuartos.stream().filter(q -> "Available".equalsIgnoreCase(q.getStatus())).count();
+            long qtdOcupado = listaDeQuartos.stream().filter(q -> "Occupied".equalsIgnoreCase(q.getStatus())).count();
 
-            // 1. Atualiza as Labels de texto que tu já tinhas
-            lblAvailableRooms.setText("Available Rooms: " + available);
-            lblOccupiedRooms.setText("Occupied Rooms: " + occupied);
-
-            // Se o hotel não tiver nenhum quarto cadastrado ainda, evita que o gráfico quebre
-            if (rooms.isEmpty()) {
-                available = 1; // Só para exibir a pizza vazia com estilo neutro
-            }
-
-            // 2. Cria as fatias da pizza com os teus contadores
-            PieChart.Data sliceAvailable = new PieChart.Data("Available (" + available + ")", available);
-            PieChart.Data sliceOccupied = new PieChart.Data("Occupied (" + occupied + ")", occupied);
-
-            ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList(
-                    sliceAvailable,
-                    sliceOccupied
-            );
-
-            // 3. Joga os dados dentro do componente gráfico da tela
-            pieChartOccupancy.setData(pieChartData);
-
-            // 4. MÁGICA VISUAL: Aplica as cores diretamente para bater com o teu CSS
-            if (!rooms.isEmpty()) {
-                sliceAvailable.getNode().setStyle("-fx-pie-color: #2E7D32;"); // Verde escuro para disponível
-                sliceOccupied.getNode().setStyle("-fx-pie-color: #C62828;");  // Vermelho escuro para ocupado
+            // Preparação do gráfico
+            if (listaDeQuartos.isEmpty()) {
+                exibirGraficoVazio();
             } else {
-                sliceAvailable.setName("No rooms registered");
-                sliceAvailable.getNode().setStyle("-fx-pie-color: #E0E0E0;"); // Cinza se estiver zerado
+                renderizarGrafico(qtdLivre, qtdOcupado);
             }
 
-        } catch (Exception e) {
-            System.out.println("Erro ao carregar os dados do Dashboard: " + e.getMessage());
-            e.printStackTrace();
+        } catch (Exception erro) {
+            System.err.println("Falha ao processar dashboard: " + erro.getMessage());
         }
     }
 
-    @FXML
-    public void goToGuests() {
-        MainApp.changeScreen("/fxml/guests.fxml");
+    private void renderizarGrafico(long livre, long ocupado) {
+        PieChart.Data fatiaLivre = new PieChart.Data("Disponível (" + livre + ")", livre);
+        PieChart.Data fatiaOcupada = new PieChart.Data("Ocupado (" + ocupado + ")", ocupado);
+
+        graficoOcupacao.setData(FXCollections.observableArrayList(fatiaLivre, fatiaOcupada));
+
+        // Estilização direta no código (mantida a lógica de cores)
+        fatiaLivre.getNode().setStyle("-fx-pie-color: #27ae60;"); // Tom de verde diferente
+        fatiaOcupada.getNode().setStyle("-fx-pie-color: #c0392b;"); // Tom de vermelho diferente
     }
 
-    @FXML
-    public void goToRooms() {
-        MainApp.changeScreen("/fxml/rooms.fxml");
+    private void exibirGraficoVazio() {
+        PieChart.Data fatiaZero = new PieChart.Data("Sem dados", 1);
+        graficoOcupacao.setData(FXCollections.observableArrayList(fatiaZero));
+        fatiaZero.getNode().setStyle("-fx-pie-color: #bdc3c7;");
     }
 
-    @FXML
-    public void goToReservations() {
-        MainApp.changeScreen("/fxml/reservations.fxml");
-    }
+    // Métodos de navegação renomeados para o novo padrão do FXML (se você mudou os nomes lá)
+    @FXML public void goToGuests() { MainApp.changeScreen("/fxml/guests.fxml"); }
+    @FXML public void goToRooms() { MainApp.changeScreen("/fxml/rooms.fxml"); }
+    @FXML public void goToReservations() { MainApp.changeScreen("/fxml/reservations.fxml"); }
 }

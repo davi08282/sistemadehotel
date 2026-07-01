@@ -5,112 +5,96 @@ import com.hotel.dao.RoomDAO;
 import com.hotel.dao.RoomDAOImpl;
 import com.hotel.model.Room;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class RoomController {
 
-    @FXML private TextField txtNumber;
-    @FXML private ComboBox<String> cbType; // Mudado para ComboBox
-    @FXML private TextField txtDailyRate;
-    @FXML private ComboBox<String> cbStatus; // Mudado para ComboBox
+    @FXML private TextField campoNumeroQuarto;
+    @FXML private ComboBox<String> seletorTipoQuarto;
+    @FXML private TextField campoValorDiaria;
+    @FXML private ComboBox<String> seletorStatusQuarto;
 
-    @FXML private TableView<Room> tableRooms;
-    @FXML private TableColumn<Room, Integer> colId;
-    @FXML private TableColumn<Room, Integer> colNumber;
-    @FXML private TableColumn<Room, String> colType;
-    @FXML private TableColumn<Room, Double> colDailyRate;
-    @FXML private TableColumn<Room, String> colStatus;
+    @FXML private TableView<Room> tabelaAcomodacoes;
+    @FXML private TableColumn<Room, Integer> colunaCod;
+    @FXML private TableColumn<Room, Integer> colunaNumero;
+    @FXML private TableColumn<Room, String> colunaTipo;
+    @FXML private TableColumn<Room, Double> colunaDiaria;
+    @FXML private TableColumn<Room, String> colunaSituacao;
 
-    private final RoomDAO roomDAO = new RoomDAOImpl();
-    private ObservableList<Room> roomList = FXCollections.observableArrayList();
+    private final RoomDAO repositorioQuartos = new RoomDAOImpl();
 
     @FXML
     public void initialize() {
-        // Inicializa as opções fixas dos ComboBoxes conforme o enunciado do sor
-        cbType.setItems(FXCollections.observableArrayList("Single", "Double", "Luxury"));
-        cbStatus.setItems(FXCollections.observableArrayList("Available", "Occupied"));
+        seletorTipoQuarto.setItems(FXCollections.observableArrayList("Single", "Double", "Luxury"));
+        seletorStatusQuarto.setItems(FXCollections.observableArrayList("Available", "Occupied"));
 
-        colId.setCellValueFactory(new PropertyValueFactory<>("id"));
-        colNumber.setCellValueFactory(new PropertyValueFactory<>("number"));
-        colType.setCellValueFactory(new PropertyValueFactory<>("type"));
-        colDailyRate.setCellValueFactory(new PropertyValueFactory<>("dailyRate"));
-        colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
+        configurarColunas();
+        recarregarTabela();
 
-        refreshTable();
-
-        // Joga os dados da tabela nos campos se clicar em uma linha
-        tableRooms.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
-            if (newSelection != null) {
-                txtNumber.setText(String.valueOf(newSelection.getNumber()));
-                cbType.setValue(newSelection.getType()); // Seleciona no ComboBox
-                txtDailyRate.setText(String.valueOf(newSelection.getDailyRate()));
-                cbStatus.setValue(newSelection.getStatus()); // Seleciona no ComboBox
-            }
+        tabelaAcomodacoes.getSelectionModel().selectedItemProperty().addListener((obs, antigo, novo) -> {
+            if (novo != null) preencherCampos(novo);
         });
     }
 
-    private void refreshTable() {
-        roomList.clear();
-        roomList.addAll(roomDAO.list());
-        tableRooms.setItems(roomList);
+    private void configurarColunas() {
+        colunaCod.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colunaNumero.setCellValueFactory(new PropertyValueFactory<>("number"));
+        colunaTipo.setCellValueFactory(new PropertyValueFactory<>("type"));
+        colunaDiaria.setCellValueFactory(new PropertyValueFactory<>("dailyRate"));
+        colunaSituacao.setCellValueFactory(new PropertyValueFactory<>("status"));
+    }
+
+    private void preencherCampos(Room r) {
+        campoNumeroQuarto.setText(String.valueOf(r.getNumber()));
+        seletorTipoQuarto.setValue(r.getType());
+        campoValorDiaria.setText(String.valueOf(r.getDailyRate()));
+        seletorStatusQuarto.setValue(r.getStatus());
+    }
+
+    private void recarregarTabela() {
+        tabelaAcomodacoes.setItems(FXCollections.observableArrayList(repositorioQuartos.list()));
     }
 
     @FXML
     public void handleSave() {
-        String numStr = txtNumber.getText();
-        String type = cbType.getValue(); // Pega a seleção do ComboBox
-        String rateStr = txtDailyRate.getText();
-        String status = cbStatus.getValue(); // Pega a seleção do ComboBox
+        if (campoNumeroQuarto.getText().isEmpty() || campoValorDiaria.getText().isEmpty()) return;
 
-        // Valida se os campos obrigatórios estão preenchidos
-        if (numStr.isEmpty() || rateStr.isEmpty() || type == null || status == null) return;
+        Room selecionado = tabelaAcomodacoes.getSelectionModel().getSelectedItem();
+        int num = Integer.parseInt(campoNumeroQuarto.getText());
+        double valor = Double.parseDouble(campoValorDiaria.getText());
 
-        int number = Integer.parseInt(numStr);
-        double dailyRate = Double.parseDouble(rateStr);
-
-        Room selected = tableRooms.getSelectionModel().getSelectedItem();
-
-        if (selected == null) {
-            Room newRoom = new Room(number, type, dailyRate, status);
-            roomDAO.insert(newRoom);
+        if (selecionado == null) {
+            repositorioQuartos.insert(new Room(num, seletorTipoQuarto.getValue(), valor, seletorStatusQuarto.getValue()));
         } else {
-            selected.setNumber(number);
-            selected.setType(type);
-            selected.setDailyRate(dailyRate);
-            selected.setStatus(status);
-            roomDAO.update(selected);
+            selecionado.setNumber(num);
+            selecionado.setType(seletorTipoQuarto.getValue());
+            selecionado.setDailyRate(valor);
+            selecionado.setStatus(seletorStatusQuarto.getValue());
+            repositorioQuartos.update(selecionado);
         }
-
-        clearFields();
-        refreshTable();
+        limparFormulario();
+        recarregarTabela();
     }
 
     @FXML
     public void handleDelete() {
-        Room selected = tableRooms.getSelectionModel().getSelectedItem();
-        if (selected != null) {
-            roomDAO.delete(selected.getId());
-            clearFields();
-            refreshTable();
+        Room selecionado = tabelaAcomodacoes.getSelectionModel().getSelectedItem();
+        if (selecionado != null) {
+            repositorioQuartos.delete(selecionado.getId());
+            limparFormulario();
+            recarregarTabela();
         }
     }
 
-    @FXML
-    public void handleBack() {
-        MainApp.changeScreen("/fxml/dashboard.fxml");
+    private void limparFormulario() {
+        campoNumeroQuarto.clear();
+        campoValorDiaria.clear();
+        seletorTipoQuarto.setValue(null);
+        seletorStatusQuarto.setValue(null);
+        tabelaAcomodacoes.getSelectionModel().clearSelection();
     }
 
-    private void clearFields() {
-        txtNumber.clear();
-        cbType.setValue(null); // Limpa a seleção do ComboBox
-        txtDailyRate.clear();
-        cbStatus.setValue(null); // Limpa a seleção do ComboBox
-        tableRooms.getSelectionModel().clearSelection();
-    }
+    @FXML public void handleBack() { MainApp.changeScreen("/fxml/dashboard.fxml"); }
 }
